@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Real-Time Cyber Risk Assessment</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <div class="logo">CyberRiskAI</div>
+    <div class="header-right">
+        <span class="status-dot"></span>
+        <span>System Online</span>
+    </div>
+</header>
+
+<!-- ================= MAIN CONTAINER ================= -->
+<div class="container">
+
+    <!-- ===== LEFT PANEL (FORM) ===== -->
+    <div class="card">
+        <h2>Transaction Analysis</h2>
+        <form method="POST">
+            <label>Transaction Amount</label>
+            <input type="number" step="any" name="amount" required>
+
+            <label>Quantity</label>
+            <input type="number" name="quantity" required>
+
+            <label>Customer Age</label>
+            <input type="number" name="age" required>
+
+            <label>Account Age (Days)</label>
+            <input type="number" name="account_age" required>
+
+            <label>Transaction Hour (0–23)</label>
+            <input type="number" name="hour" min="0" max="23" required>
+
+            <label>Payment Method</label>
+            <input type="text" name="payment" required>
+
+            <label>Product Category</label>
+            <input type="text" name="category" required>
+
+            <label>Device Used</label>
+            <input type="text" name="device" required>
+
+            <label>Customer Location</label>
+            <input type="text" name="location" required>
+
+            <button type="submit">Analyze Transaction</button>
+        </form>
+    </div>
+
+    <!-- ===== RIGHT PANEL (RESULTS) ===== -->
+    {% if result %}
+    <div class="card">
+        <h2>Risk Assessment Output</h2>
+
+        <div class="metric">
+            <span>Anomaly Score</span>
+            <strong>{{ result.anomaly }}</strong>
+        </div>
+
+        <div class="metric">
+            <span>Reconstruction Error</span>
+            <strong>{{ result.recon }}</strong>
+        </div>
+
+        <div class="risk-box {{ result.risk|lower|replace(' ', '-') }}">
+            {{ result.risk }}
+        </div>
+
+        <h3>Cyber Risk Gauge</h3>
+        <canvas id="riskGauge"></canvas>
+    </div>
+    {% endif %}
+</div>
+<!-- ================= CYBER RISK GAUGE ================= -->
+<div class="card">
+    <h2>Cyber Risk Gauge</h2>
+
+    <div class="gauge-container">
+        <div class="gauge">
+            <div class="needle" id="needle"></div>
+            <div class="center-dot"></div>
+        </div>
+
+        <div class="gauge-labels">
+            <span>LOW</span>
+            <span>MEDIUM</span>
+            <span>HIGH</span>
+        </div>
+
+        {% if result %}
+        <div class="gauge-text {{ result.level|lower|replace(' ', '-') }}">
+            {{ result.level }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if result %}
+<script>
+    const riskScore = {{ result.risk }};
+    const angle = -90 + (riskScore * 180); // Map 0–1 to -90° to +90°
+    document.getElementById("needle").style.transform =
+        `rotate(${angle}deg)`;
+</script>
+{% endif %}
+
+
+<!-- ================= FRAUD HISTORY ================= -->
+<div class="card">
+    <h2>Fraud History Log</h2>
+
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>Transaction ID</th>
+                <th>Amount</th>
+                <th>Risk Score</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>#TX10231</td>
+                <td>₹850</td>
+                <td>0.18</td>
+                <td class="low-risk">LOW</td>
+            </tr>
+            <tr>
+                <td>#TX10232</td>
+                <td>₹18,500</td>
+                <td>0.82</td>
+                <td class="high-risk">HIGH</td>
+            </tr>
+            <tr>
+                <td>#TX10233</td>
+                <td>₹4,200</td>
+                <td>0.46</td>
+                <td class="medium-risk">MEDIUM</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    © 2026 CyberRiskAI | Real-Time E-Commerce Security Platform
+</footer>
+
+<!-- ================= GAUGE SCRIPT ================= -->
+{% if result %}
+<script>
+const riskMap = {
+    "LOW RISK": 30,
+    "MEDIUM RISK": 65,
+    "HIGH RISK": 90
+};
+
+const ctx = document.getElementById("riskGauge");
+new Chart(ctx, {
+    type: "doughnut",
+    data: {
+        datasets: [{
+            data: [riskMap["{{ result.risk }}"], 100 - riskMap["{{ result.risk }}"]],
+            backgroundColor: ["#ff3b3b", "#e0e0e0"],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        circumference: 180,
+        rotation: -90,
+        cutout: "75%",
+        plugins: {
+            legend: { display: false },
+            tooltip: { enabled: false }
+        }
+    }
+});
+</script>
+{% endif %}
+
+</body>
+</html>

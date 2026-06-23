@@ -1,0 +1,248 @@
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1f2933;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #00ff9c;
+    border-radius: 50%;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    padding: 30px 40px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    color: #0f172a;
+}
+
+/* ===== FORM ===== */
+form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 14px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* ===== METRICS ===== */
+.metric {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 15px;
+}
+
+.metric strong {
+    color: #111827;
+}
+
+/* ===== RISK BOX ===== */
+.risk-box {
+    margin: 15px 0;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.low-risk { background: #dcfce7; color: #166534; }
+.medium-risk { background: #fef3c7; color: #92400e; }
+.high-risk { background: #fee2e2; color: #991b1b; }
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    background: #1e293b;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.risk-text.low-risk { color: green; }
+.risk-text.medium-risk { color: orange; }
+.risk-text.high-risk { color: red; }
+
+/* ===== FOOTER ===== */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background: #0f172a;
+    color: #cbd5e1;
+    margin-top: 30px;
+}
+/* ================= CYBER RISK GAUGE ================= */
+
+.gauge-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.gauge {
+    position: relative;
+    width: 260px;
+    height: 130px;
+    margin: 0 auto;
+    background: linear-gradient(
+        to right,
+        #22c55e,
+        #facc15,
+        #ef4444
+    );
+    border-radius: 260px 260px 0 0;
+    overflow: hidden;
+}
+
+.needle {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    height: 120px;
+    background: #111827;
+    transform-origin: bottom center;
+    transform: rotate(-90deg);
+    transition: transform 1s ease-in-out;
+}
+
+.center-dot {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    background: #111827;
+    border-radius: 50%;
+    transform: translate(-50%, 50%);
+}
+
+.gauge-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 260px;
+    margin: 8px auto 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.gauge-text {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.low-risk {
+    color: #166534;
+}
+
+.medium-risk {
+    color: #92400e;
+}
+
+.high-risk {
+    color: #991b1b;
+}
+/* ================= FRAUD HISTORY TABLE ================= */
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+.history-table th {
+    text-align: left;
+    font-size: 14px;
+    padding: 12px;
+    background: #f1f5f9;
+    color: #374151;
+}
+
+.history-table td {
+    padding: 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.history-table tr:hover {
+    background: #f9fafb;
+}
